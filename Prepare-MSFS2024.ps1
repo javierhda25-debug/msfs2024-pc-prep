@@ -5,7 +5,6 @@
 .DESCRIPTION
     1. Checks the PC against the official MSFS 2024 minimum and recommended specs.
     2. Installs or updates the Xbox app and Gaming Services (winget, Microsoft Store source).
-    3. Optionally opens Windows Update, the graphics driver page, the code redeem page and the Xbox app.
 
     It does NOT redeem the product key or download the game. Both need the owner's
     Microsoft account sign-in and are done by hand (see the install guide).
@@ -62,12 +61,6 @@ function Write-Step {
     param([string]$Text)
     Write-Host ''
     Write-Host "== $Text ==" -ForegroundColor White
-}
-
-function Confirm-Choice {
-    param([string]$Question)
-    $answer = Read-Host "$Question [Y/n]"
-    return ($answer -eq '' -or $answer -match '^(y|yes|s|si|s\u00ed)$')
 }
 
 # ---------------------------------------------------------------- checks
@@ -212,14 +205,6 @@ function Get-GpuList {
         }
     }
     return $gpus
-}
-
-function Get-GpuVendor {
-    param([string]$Name)
-    if ($Name -match 'NVIDIA|GeForce|Quadro|RTX|GTX') { return 'NVIDIA' }
-    if ($Name -match 'AMD|Radeon') { return 'AMD' }
-    if ($Name -match 'Intel|Arc') { return 'Intel' }
-    return 'Unknown'
 }
 
 function Test-Gpu {
@@ -379,25 +364,6 @@ function Install-StorePackage {
     return $false
 }
 
-function Get-DriverUrl {
-    param([string]$Vendor)
-    switch ($Vendor) {
-        'NVIDIA' { return 'https://www.nvidia.com/en-us/software/nvidia-app/' }
-        'AMD'    { return 'https://www.amd.com/en/support/download/drivers.html' }
-        'Intel'  { return 'https://www.intel.com/content/www/us/en/support/detect.html' }
-        default  { return $null }
-    }
-}
-
-function Start-XboxApp {
-    $app = Get-StartApps | Where-Object { $_.AppID -like 'Microsoft.GamingApp_*' } | Select-Object -First 1
-    if ($app) {
-        Start-Process -FilePath 'explorer.exe' -ArgumentList "shell:AppsFolder\$($app.AppID)"
-        return $true
-    }
-    return $false
-}
-
 # ---------------------------------------------------------------- main
 
 $logDir = $PSScriptRoot
@@ -419,7 +385,7 @@ $rebootPending = Test-PendingReboot
 Test-Cpu
 Test-Memory
 $dxText = Get-DxDiagText
-$gpu = Test-Gpu -DxText $dxText
+$null = Test-Gpu -DxText $dxText
 Test-DirectX -DxText $dxText
 Test-Storage
 Test-Internet
@@ -437,25 +403,6 @@ if (-not $CheckOnly) {
     } else {
         foreach ($pkg in $StorePackages) { $null = Install-StorePackage -Winget $winget -Pkg $pkg }
     }
-
-    Write-Step '3. Opening the next pages'
-    if (Confirm-Choice 'Open Windows Update to install pending updates?') {
-        Start-Process 'ms-settings:windowsupdate'
-    }
-    $vendor = 'Unknown'
-    if ($gpu) { $vendor = Get-GpuVendor -Name $gpu.Name }
-    $driverUrl = Get-DriverUrl -Vendor $vendor
-    if ($driverUrl -and (Confirm-Choice "Open the $vendor graphics driver download page?")) {
-        Start-Process $driverUrl
-    }
-    if (Confirm-Choice 'Open redeem.microsoft.com to redeem the product key? (sign in with the player''s account)') {
-        Start-Process 'https://redeem.microsoft.com/'
-    }
-    if (Confirm-Choice 'Open the Xbox app?') {
-        if (-not (Start-XboxApp)) {
-            Write-Host '  Xbox app not found in the Start menu yet. Restart the PC, then open it from Start.' -ForegroundColor Yellow
-        }
-    }
 }
 
 Write-Step 'Summary'
@@ -467,9 +414,7 @@ if ($fails.Count -gt 0) {
     Write-Host 'No blocking problems found.' -ForegroundColor Green
 }
 Write-Host ''
-Write-Host 'Next (by hand, see the guide):' -ForegroundColor White
-Write-Host '  a) Redeem the product key at https://redeem.microsoft.com with the player''s Microsoft account.'
-Write-Host '  b) Open the Xbox app, sign in with that same account, find Microsoft Flight Simulator 2024 and select Install.'
+Write-Host 'Next: double-click Run-Install.cmd (Windows updates, drivers and the game).' -ForegroundColor White
 if ($logPath) {
     Stop-Transcript | Out-Null
     Write-Host ''

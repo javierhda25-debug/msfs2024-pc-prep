@@ -1,63 +1,76 @@
-﻿MICROSOFT FLIGHT SIMULATOR 2024 - PREPARACIÓN DE LA PC
-======================================================
+﻿MICROSOFT FLIGHT SIMULATOR 2024 - PREPARACIÓN E INSTALACIÓN
+===========================================================
 
-Ejecute esto en la PC donde se va a instalar el juego.
+Use esto en la PC donde se va a instalar el juego. Son dos archivos, en orden:
+
+  1. Run-Prep.cmd      Revisa la PC e instala la app Xbox
+  2. Run-Install.cmd   Actualizaciones, controladores y la página del juego
 
 ANTES DE EMPEZAR
 - Inicie sesión en Windows con la cuenta de la persona que va a jugar.
-- Conecte la PC a internet.
+- Conecte la PC a internet y a la corriente.
 - La clave del producto NO está en este paquete. Pídala a quien se lo envió.
+- Haga clic derecho en el ZIP y elija "Extraer todo". No ejecute nada desde
+  dentro del ZIP.
 
-CÓMO EJECUTARLO
-1. Haga clic derecho en el ZIP y elija "Extraer todo". No lo ejecute desde
-   dentro del ZIP.
-2. Abra la carpeta extraída y haga doble clic en Run-Prep.cmd.
-   Si Windows muestra una advertencia de seguridad, elija Ejecutar
-   (o "Más información" y luego "Ejecutar de todas formas").
-3. Si Windows pide permiso para instalar algo, elija Sí.
-4. Al final el script hace unas preguntas en inglés. Responda S o N.
-   Si solo presiona Enter, cuenta como sí.
-5. Lea el resumen. Corrija lo que diga FAIL antes de instalar el juego.
+Si Windows muestra una advertencia de seguridad, elija Ejecutar (o "Más
+información" y luego "Ejecutar de todas formas").
 
-QUÉ SIGNIFICA CADA RESULTADO
+PASO 1: Run-Prep.cmd
+--------------------
+1. Haga doble clic en Run-Prep.cmd.
+2. Si Windows pide permiso para instalar algo, elija Sí.
+3. Lea el resumen y corrija lo que diga FAIL antes de seguir.
+
   PASS  Cumple lo recomendado
   OK    Cumple lo mínimo
   WARN  Hay que revisarlo a mano
   FAIL  Hay que corregirlo antes de seguir
   INFO  Solo informativo
 
-QUÉ HACE EL SCRIPT
-1. Revisa la PC sin cambiar nada: versión de Windows, reinicio pendiente,
-   procesador, RAM, tarjeta gráfica, DirectX 12, espacio libre e internet.
-2. Instala o actualiza dos aplicaciones gratuitas de Microsoft desde la
-   Microsoft Store: la app Xbox y Gaming Services.
-3. Pregunta antes de abrir cada una de estas páginas: Windows Update, los
-   controladores de la tarjeta gráfica, redeem.microsoft.com y la app Xbox.
-4. Guarda un registro (MSFS2024-prep-FECHA.log) en la misma carpeta.
+PASO 2: Run-Install.cmd
+-----------------------
+Haga doble clic en Run-Install.cmd. Las preguntas salen en inglés. Responda
+S o N; si solo presiona Enter, cuenta como sí.
 
-QUÉ NO HACE
-- No canjea la clave del producto ni descarga el juego.
-- No instala actualizaciones de Windows ni controladores; solo abre la página.
-- No pide contraseñas, no borra archivos personales y no nos envía datos.
+  "Install these N updates now?"
+     ¿Instalar ahora estas actualizaciones? Windows pide permiso y abre otra
+     ventana. No apague la PC mientras trabaja.
 
-DESPUÉS DEL SCRIPT (A MANO)
-1. Instale las actualizaciones de Windows y el controlador de la tarjeta
-   gráfica, y reinicie la PC.
-2. Entre a https://redeem.microsoft.com con la cuenta Microsoft de la PERSONA
-   QUE VA A JUGAR. Revise bien la cuenta antes de confirmar: una clave
-   canjeada no se puede pasar a otra cuenta.
-   Si dice que el código es de otra región, deténgase y avise a quien le
-   envió este paquete.
-3. Abra la app Xbox con esa misma cuenta, busque Microsoft Flight Simulator
-   2024 y elija Instalar. Si puede, use un SSD con 100 GB libres.
-4. La primera vez que se abre, el juego descarga más contenido. Déjelo
-   terminar.
+  "Open the ... driver page to get the newest driver?"
+     ¿Abrir la página del controlador de la tarjeta gráfica? Instálelo desde
+     esa página y luego vuelva a esta ventana y presione Enter.
 
-¿SOLO QUIERE REVISAR LA PC?
+  "Is the product key already redeemed on the PLAYER'S Microsoft account?"
+     ¿Ya se canjeó la clave en la cuenta Microsoft de quien va a jugar? Si
+     responde N, se abre la página para canjearla. Revise bien la cuenta: una
+     clave canjeada no se puede pasar a otra.
+
+  "Open the game's Microsoft Store page?"
+     ¿Abrir la página del juego en Microsoft Store? Ahí elija Instalar.
+
+Si aparece "RESTART THE PC NOW", reinicie la PC y vuelva a abrir
+Run-Install.cmd. Puede pasar más de una vez en una PC nueva.
+
+IMPORTANTE
+- Si la tienda muestra un PRECIO, no lo compre otra vez. La cuenta no es la
+  correcta o la clave no se ha canjeado.
+- Si la página de canje dice que el código es de otra región, deténgase y
+  avise a quien le envió este paquete.
+- La primera vez que se abre, el juego descarga más contenido. Déjelo terminar.
+
+QUÉ NO HACEN LOS SCRIPTS
+- No canjean la clave, no compran nada y no inician sesión en ninguna cuenta.
+- No instalan firmware ni BIOS, ni cambian la versión de Windows.
+- No reinician la PC por su cuenta, no borran archivos personales y no nos
+  envían datos.
+
+¿SOLO QUIERE REVISAR, SIN INSTALAR NADA?
 Abra una terminal en la carpeta extraída y escriba:
   .\Run-Prep.cmd -CheckOnly
+  .\Run-Install.cmd -CheckOnly
 
 SI ALGO FALLA
-Envíe el archivo .log a quien le pasó este paquete. Contiene el nombre de
-usuario de Windows, el nombre de la PC y los datos del equipo. No lo publique
-en internet.
+Envíe los archivos .log de esta carpeta a quien le pasó el paquete. Contienen
+el nombre de usuario de Windows, el nombre de la PC y los datos del equipo. No
+los publique en internet.

@@ -6,57 +6,61 @@
 
 ## Español
 
-Revisa y prepara una PC con Windows para instalar Microsoft Flight Simulator 2024 (versión de Microsoft Store / app Xbox).
+Prepara una PC con Windows para Microsoft Flight Simulator 2024 (versión de Microsoft Store / app Xbox): revisa el equipo, instala actualizaciones y controladores, y abre la página para instalar el juego.
 
 ### Cómo usarlo
 
 1. Inicie sesión en Windows con la cuenta de la persona que va a jugar.
-2. Descargue el ZIP con el enlace de arriba.
-3. Haga clic derecho en el ZIP y elija **Extraer todo**.
-4. Abra la carpeta extraída y haga doble clic en `Run-Prep.cmd`. Si Windows muestra una advertencia, elija **Ejecutar**, o **Más información** y luego **Ejecutar de todas formas**.
-5. Responda las preguntas con S o N, y corrija lo que diga FAIL antes de instalar el juego.
+2. Descargue el ZIP con el enlace de arriba, haga clic derecho y elija **Extraer todo**.
+3. Haga doble clic en `Run-Prep.cmd` y corrija lo que diga FAIL.
+4. Haga doble clic en `Run-Install.cmd` y responda las preguntas con S o N.
+5. Si dice **RESTART THE PC NOW**, reinicie y abra `Run-Install.cmd` otra vez.
 
-### Qué hace
+Si Windows muestra una advertencia, elija **Ejecutar**, o **Más información** y luego **Ejecutar de todas formas**. El archivo `LEEME.txt` del ZIP explica cada pregunta en español.
 
-- Revisa Windows, procesador, RAM, tarjeta gráfica, DirectX 12, espacio libre e internet, sin cambiar nada.
-- Instala o actualiza la app Xbox y Gaming Services desde la Microsoft Store.
-- Pregunta antes de abrir Windows Update, los controladores de la tarjeta gráfica, la página de canje y la app Xbox.
-- Guarda un registro en la misma carpeta. Contiene el nombre de usuario y de la PC, así que no lo publique.
+### Qué hace cada archivo
+
+| Archivo | Qué hace |
+| --- | --- |
+| `Run-Prep.cmd` | Revisa Windows, procesador, RAM, tarjeta gráfica, DirectX 12, espacio e internet. Instala la app Xbox y Gaming Services. |
+| `Run-Install.cmd` | Instala las actualizaciones de Windows y los controladores pendientes, si usted acepta. Abre la página del controlador gráfico, la de canje y la del juego. |
 
 ### Qué queda por hacer a mano
 
-1. Instale las actualizaciones de Windows y el controlador gráfico, y reinicie.
-2. Canjee la clave en [redeem.microsoft.com](https://redeem.microsoft.com) con la cuenta Microsoft de quien va a jugar. Una clave canjeada no se puede pasar a otra cuenta.
-3. Abra la app Xbox con esa misma cuenta, busque Microsoft Flight Simulator 2024 y elija **Instalar**.
+- Instalar el controlador gráfico desde la página del fabricante.
+- Canjear la clave con la cuenta Microsoft de quien va a jugar. Una clave canjeada no se puede pasar a otra cuenta.
+- Elegir **Instalar** en la página del juego. Si muestra un precio, no lo compre otra vez: la cuenta no es la correcta o falta canjear la clave.
 
-Este repositorio no incluye el juego ni ninguna clave. No publique su clave en un issue.
+Los scripts no instalan firmware ni BIOS, y no reinician la PC. Los archivos `.log` contienen el nombre de usuario y de la PC, así que no los publique. Este repositorio no incluye el juego ni ninguna clave; no publique su clave en un issue.
 
 ## English
 
-Checks and prepares a Windows PC for Microsoft Flight Simulator 2024 (Microsoft Store / Xbox app version).
+Prepares a Windows PC for Microsoft Flight Simulator 2024 (Microsoft Store / Xbox app version): checks the hardware, installs updates and drivers, and opens the page to install the game.
 
 ### How to use it
 
 1. Sign in to Windows with the account of the person who will play.
-2. Download the ZIP from the link at the top.
-3. Right-click the ZIP and choose **Extract All**.
-4. Open the extracted folder and double-click `Run-Prep.cmd`. If Windows shows a warning, choose **Run**, or **More info** and then **Run anyway**.
-5. Answer the questions with Y or N, and fix anything marked FAIL before installing the game.
+2. Download the ZIP from the link at the top, right-click it and choose **Extract All**.
+3. Double-click `Run-Prep.cmd` and fix anything marked FAIL.
+4. Double-click `Run-Install.cmd` and answer the questions with Y or N.
+5. If it says **RESTART THE PC NOW**, restart and open `Run-Install.cmd` again.
 
-### What it does
+If Windows shows a warning, choose **Run**, or **More info** and then **Run anyway**.
 
-- Checks Windows, processor, RAM, graphics card, DirectX 12, free space and internet, without changing anything.
-- Installs or updates the Xbox app and Gaming Services from the Microsoft Store.
-- Asks before opening Windows Update, the graphics driver page, the redeem page and the Xbox app.
-- Saves a log in the same folder. It contains the user name and PC name, so don't post it publicly.
+### What each file does
+
+| File | What it does |
+| --- | --- |
+| `Run-Prep.cmd` | Checks Windows, processor, RAM, graphics card, DirectX 12, space and internet. Installs the Xbox app and Gaming Services. |
+| `Run-Install.cmd` | Installs pending Windows updates and drivers, if you agree. Opens the graphics driver page, the redeem page and the game's page. |
 
 ### What is left to do by hand
 
-1. Install the Windows updates and the graphics driver, then restart.
-2. Redeem the key at [redeem.microsoft.com](https://redeem.microsoft.com) with the player's Microsoft account. A redeemed key can't be moved to another account.
-3. Open the Xbox app with that same account, find Microsoft Flight Simulator 2024 and select **Install**.
+- Install the graphics driver from the maker's page.
+- Redeem the key with the player's Microsoft account. A redeemed key can't be moved to another account.
+- Select **Install** on the game's page. If it shows a price, don't buy it again: the account is wrong or the key hasn't been redeemed.
 
-This repository does not include the game or any product key. Don't post your key in an issue.
+The scripts don't install firmware or BIOS updates and don't restart the PC. The `.log` files contain the user name and PC name, so don't post them publicly. This repository does not include the game or any product key; don't post your key in an issue.
 
 ---
 

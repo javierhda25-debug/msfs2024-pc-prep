@@ -1,49 +1,69 @@
-MICROSOFT FLIGHT SIMULATOR 2024 - PC PREPARATION
-================================================
+MICROSOFT FLIGHT SIMULATOR 2024 - PREPARATION AND INSTALL
+=========================================================
 
-Run this on the PC where the game will be installed.
+Use this on the PC where the game will be installed. Two files, in order:
+
+  1. Run-Prep.cmd      Checks the PC and installs the Xbox app
+  2. Run-Install.cmd   Updates, drivers and the game's install page
 
 BEFORE YOU START
 - Sign in to Windows with the account of the person who will play.
-- Connect the PC to the internet.
+- Connect the PC to the internet and to power.
 - The product key is NOT in this package. Ask the person who sent it to you.
+- Right-click the ZIP and choose "Extract All". Do not run anything from
+  inside the ZIP.
 
-HOW TO RUN IT
-1. Right-click the ZIP and choose "Extract All". Do not run it from inside the ZIP.
-2. Open the extracted folder and double-click Run-Prep.cmd.
-   If Windows shows a security warning, select Run
-   (or "More info", then "Run anyway").
-3. If Windows asks for permission to install something, select Yes.
-4. Answer the questions at the end with Y or N.
-5. Read the summary. Fix anything marked FAIL before installing the game.
+If Windows shows a security warning, select Run (or "More info", then "Run
+anyway").
 
-WHAT THE SCRIPT DOES
-1. Checks (changes nothing): Windows version, pending restart, processor, RAM,
-   graphics card, DirectX 12, free disk space, internet.
-2. Installs or updates two free Microsoft apps from the Microsoft Store:
-   the Xbox app and Gaming Services.
-3. Asks before opening each of these: Windows Update, the graphics driver
-   page, redeem.microsoft.com and the Xbox app.
-4. Saves a log file (MSFS2024-prep-DATE.log) in the same folder.
+STEP 1: Run-Prep.cmd
+--------------------
+1. Double-click Run-Prep.cmd.
+2. If Windows asks for permission to install something, select Yes.
+3. Read the summary and fix anything marked FAIL before going on.
 
-WHAT IT DOES NOT DO
-- It does not redeem the product key or download the game.
-- It does not install Windows updates or graphics drivers; it opens the page.
-- It does not ask for passwords, delete personal files or send data to us.
+  PASS  Meets the recommended specs
+  OK    Meets the minimum specs
+  WARN  Check it by hand
+  FAIL  Fix it before going on
+  INFO  Information only
 
-AFTER THE SCRIPT (BY HAND)
-1. Install the Windows updates and the graphics driver, then restart.
-2. Go to https://redeem.microsoft.com and sign in with the PLAYER'S Microsoft
-   account. Check the account first: a redeemed key cannot be moved.
-   If it says the code is from a different region, stop and tell the person
-   who sent you this package.
-3. Open the Xbox app with that same account, find Microsoft Flight Simulator
-   2024 and select Install. Use an SSD with 100 GB free if possible.
-4. The first launch downloads more content. Let it finish.
+STEP 2: Run-Install.cmd
+-----------------------
+Double-click Run-Install.cmd and answer Y or N. Pressing Enter means yes.
 
-ONLY WANT TO CHECK THE PC?
-Open a terminal in the extracted folder and run:  .\Run-Prep.cmd -CheckOnly
+1. It lists the pending Windows updates and drivers and offers to install
+   them. Windows asks for permission and opens a second window. Do not turn
+   off the PC while it works.
+2. It opens the driver page for the graphics card. Install the driver from
+   there, then go back to the script's window and press Enter.
+3. It asks if the key is already redeemed on the PLAYER'S Microsoft account.
+   If you answer N, it opens the redeem page. Check the account first: a
+   redeemed key cannot be moved.
+4. It opens the game's Microsoft Store page. Select Install there.
+
+If it says "RESTART THE PC NOW", restart and open Run-Install.cmd again. This
+can happen more than once on a new PC.
+
+IMPORTANT
+- If the Store shows a PRICE, do not buy the game again. The account is wrong
+  or the key has not been redeemed.
+- If the redeem page says the code is from a different region, stop and tell
+  the person who sent you this package.
+- The first launch downloads more content. Let it finish.
+
+WHAT THE SCRIPTS DO NOT DO
+- They do not redeem the key, buy anything or sign in to any account.
+- They do not install firmware or BIOS updates, or upgrade the Windows version.
+- They do not restart the PC by themselves, delete personal files or send data
+  to us.
+
+ONLY WANT TO CHECK, WITHOUT INSTALLING ANYTHING?
+Open a terminal in the extracted folder and run:
+  .\Run-Prep.cmd -CheckOnly
+  .\Run-Install.cmd -CheckOnly
 
 IF SOMETHING FAILS
-Send back the log file. It includes the Windows user name, the computer name
-and the PC's hardware details.
+Send the .log files in this folder to the person who gave you the package. They
+include the Windows user name, the computer name and the PC's hardware details.
+Do not post them online.
