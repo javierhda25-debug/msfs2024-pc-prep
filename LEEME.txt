@@ -1,0 +1,63 @@
+﻿MICROSOFT FLIGHT SIMULATOR 2024 - PREPARACIÓN DE LA PC
+======================================================
+
+Ejecute esto en la PC donde se va a instalar el juego.
+
+ANTES DE EMPEZAR
+- Inicie sesión en Windows con la cuenta de la persona que va a jugar.
+- Conecte la PC a internet.
+- La clave del producto NO está en este paquete. Pídala a quien se lo envió.
+
+CÓMO EJECUTARLO
+1. Haga clic derecho en el ZIP y elija "Extraer todo". No lo ejecute desde
+   dentro del ZIP.
+2. Abra la carpeta extraída y haga doble clic en Run-Prep.cmd.
+   Si Windows muestra una advertencia de seguridad, elija Ejecutar
+   (o "Más información" y luego "Ejecutar de todas formas").
+3. Si Windows pide permiso para instalar algo, elija Sí.
+4. Al final el script hace unas preguntas en inglés. Responda S o N.
+   Si solo presiona Enter, cuenta como sí.
+5. Lea el resumen. Corrija lo que diga FAIL antes de instalar el juego.
+
+QUÉ SIGNIFICA CADA RESULTADO
+  PASS  Cumple lo recomendado
+  OK    Cumple lo mínimo
+  WARN  Hay que revisarlo a mano
+  FAIL  Hay que corregirlo antes de seguir
+  INFO  Solo informativo
+
+QUÉ HACE EL SCRIPT
+1. Revisa la PC sin cambiar nada: versión de Windows, reinicio pendiente,
+   procesador, RAM, tarjeta gráfica, DirectX 12, espacio libre e internet.
+2. Instala o actualiza dos aplicaciones gratuitas de Microsoft desde la
+   Microsoft Store: la app Xbox y Gaming Services.
+3. Pregunta antes de abrir cada una de estas páginas: Windows Update, los
+   controladores de la tarjeta gráfica, redeem.microsoft.com y la app Xbox.
+4. Guarda un registro (MSFS2024-prep-FECHA.log) en la misma carpeta.
+
+QUÉ NO HACE
+- No canjea la clave del producto ni descarga el juego.
+- No instala actualizaciones de Windows ni controladores; solo abre la página.
+- No pide contraseñas, no borra archivos personales y no nos envía datos.
+
+DESPUÉS DEL SCRIPT (A MANO)
+1. Instale las actualizaciones de Windows y el controlador de la tarjeta
+   gráfica, y reinicie la PC.
+2. Entre a https://redeem.microsoft.com con la cuenta Microsoft de la PERSONA
+   QUE VA A JUGAR. Revise bien la cuenta antes de confirmar: una clave
+   canjeada no se puede pasar a otra cuenta.
+   Si dice que el código es de otra región, deténgase y avise a quien le
+   envió este paquete.
+3. Abra la app Xbox con esa misma cuenta, busque Microsoft Flight Simulator
+   2024 y elija Instalar. Si puede, use un SSD con 100 GB libres.
+4. La primera vez que se abre, el juego descarga más contenido. Déjelo
+   terminar.
+
+¿SOLO QUIERE REVISAR LA PC?
+Abra una terminal en la carpeta extraída y escriba:
+  .\Run-Prep.cmd -CheckOnly
+
+SI ALGO FALLA
+Envíe el archivo .log a quien le pasó este paquete. Contiene el nombre de
+usuario de Windows, el nombre de la PC y los datos del equipo. No lo publique
+en internet.

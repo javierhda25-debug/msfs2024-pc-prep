@@ -1,0 +1,4 @@
+# Store Windows files byte for byte: cmd.exe needs CRLF line endings
+*.cmd -text
+*.ps1 -text
+*.txt -text

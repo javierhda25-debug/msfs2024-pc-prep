@@ -1,0 +1,9 @@
+# Logs hold the user name, PC name and hardware details
+*.log
+
+# Emails can hold product keys
+*.msg
+*.eml
+
+# The ZIP is published as a release asset, not committed
+*.zip
