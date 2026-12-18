@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Step 2 for Microsoft Flight Simulator 2024: Windows updates, drivers and the game's install page.
+    Step 2 for Microsoft Flight Simulator 2024: Windows updates and drivers.
 
 .DESCRIPTION
     Run it after Run-Prep.cmd, signed in to Windows as the person who will play.
@@ -8,13 +8,16 @@
     1. Finds pending Windows updates and drivers, shows the list and installs it if you agree.
        Firmware/BIOS updates and Windows version upgrades are always skipped.
     2. Finds the graphics card and opens the manufacturer's driver page.
-    3. Checks that everything is ready for the game and opens its Microsoft Store page.
+    3. Only with -Game: asks about the product key and opens the game's Microsoft Store page.
 
     It does NOT redeem the product key, sign in to any account, buy anything or restart the PC.
     Only part 1 needs administrator rights; Windows asks for permission at that point.
 
 .PARAMETER CheckOnly
     Only show what is pending. Installs nothing and opens nothing.
+
+.PARAMETER Game
+    Also run the game part. Off by default, because the game is installed later.
 
 .PARAMETER DriversOnly
     Used by the script itself for the part that runs as administrator.
@@ -25,6 +28,7 @@
 [CmdletBinding()]
 param(
     [switch]$CheckOnly,
+    [switch]$Game,
     [switch]$DriversOnly
 )
 
@@ -331,7 +335,7 @@ if ($DriversOnly) {
     exit 0
 }
 
-Write-Host 'Microsoft Flight Simulator 2024 - drivers and game' -ForegroundColor White
+Write-Host 'Microsoft Flight Simulator 2024 - updates and drivers' -ForegroundColor White
 Write-Host ('Windows user: {0}   Computer: {1}' -f $env:USERNAME, $env:COMPUTERNAME)
 if ($CheckOnly) { Write-Host 'Mode: checks only (nothing is installed or opened)' -ForegroundColor Yellow }
 
@@ -344,7 +348,7 @@ if (-not $mustRestart) {
     Invoke-GraphicsStep
     $mustRestart = Test-RebootRequired
 }
-if (-not $mustRestart) {
+if ($Game -and -not $mustRestart) {
     Write-Step '3. The game'
     Invoke-GameStep
 }
@@ -353,6 +357,9 @@ Write-Step 'Summary'
 $Results | Format-Table -Property Status, Check, Detail -AutoSize -Wrap | Out-Host
 if ($mustRestart) {
     Write-Host 'RESTART THE PC NOW, then double-click Run-Install.cmd again to continue.' -ForegroundColor Yellow
+}
+if (-not $Game) {
+    Write-Host 'The game is installed later. Do NOT redeem the product key yet.' -ForegroundColor White
 }
 if ($logPath) {
     Stop-Transcript | Out-Null

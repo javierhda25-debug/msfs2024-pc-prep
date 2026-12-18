@@ -414,7 +414,7 @@ if ($fails.Count -gt 0) {
     Write-Host 'No blocking problems found.' -ForegroundColor Green
 }
 Write-Host ''
-Write-Host 'Next: double-click Run-Install.cmd (Windows updates, drivers and the game).' -ForegroundColor White
+Write-Host 'Next: double-click Run-Install.cmd (Windows updates and drivers).' -ForegroundColor White
 if ($logPath) {
     Stop-Transcript | Out-Null
     Write-Host ''

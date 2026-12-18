@@ -1,5 +1,5 @@
 @echo off
-rem Double-click after Run-Prep.cmd: Windows updates, drivers and the game page.
+rem Double-click after Run-Prep.cmd: Windows updates and drivers.
 rem Run it while signed in to Windows as the person who will play.
 if not exist "%~dp0Install-DriversAndGame.ps1" (
   echo Install-DriversAndGame.ps1 was not found next to this file.
